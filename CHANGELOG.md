@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `next_instance_start_date` no longer matches a repeating to-do that has no next instance: the filter now treats Things' year-1 placeholder as no date, like the value returned
+
 ## [1.1.0] - 2026-11-07
 
 ### Added
