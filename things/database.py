@@ -270,6 +270,7 @@ class Database:
         )
         # Things stores a year-1 placeholder instead of NULL (see
         # `null_if_unset_thingsdate`); filter on the same value we return.
+        # Written by Claude Opus 5.5.
         next_instance_start_date_filter = make_thingsdate_filter(
             null_if_unset_thingsdate(f"TASK.{DATE_NEXT_INSTANCE_START}"),
             next_instance_start_date,
