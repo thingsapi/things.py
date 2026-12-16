@@ -362,14 +362,18 @@ class ThingsCase(unittest.TestCase):  # pylint: disable=R0904
         self.assertFalse(any("next_instance_start_date" in todo for todo in todos))
 
         templates = things.todos(is_repeating_template=True)
-        self.assertEqual(1, len(templates))
-        template = templates[0]
-        self.assertEqual("Repeating To-Do", template["title"])
+        self.assertEqual(2, len(templates))
+        by_title = {template["title"]: template for template in templates}
+        template = by_title["Repeating To-Do"]
         self.assertEqual("2030-01-01", template["next_instance_start_date"])
         self.assertIsNone(template["start_date"])
 
+        # A paused repeat has no next instance; Things stores 0001-01-01.
+        paused = by_title["Paused Repeating To-Do"]
+        self.assertIsNone(paused.get("next_instance_start_date"))
+
         both = things.todos(is_repeating_template=None)
-        self.assertEqual(len(todos) + 1, len(both))
+        self.assertEqual(len(todos) + 2, len(both))
 
         # The instance Things created from the template is a regular to-do.
         instance = cast(dict, things.get("K9bx7h1xCJdevvyWardZDq"))
@@ -379,7 +383,7 @@ class ThingsCase(unittest.TestCase):  # pylint: disable=R0904
         )
 
         # The next-instance date filters like a start date.
-        for value, expected in (("future", 1), ("past", 0), (False, 0)):
+        for value, expected in (("future", 1), ("past", 0), (True, 1), (False, 1)):
             templates = things.todos(
                 is_repeating_template=True, next_instance_start_date=value
             )
