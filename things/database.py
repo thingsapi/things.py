@@ -268,8 +268,11 @@ class Database:
             is_repeating_template,  # type: ignore
             "",
         )
+        # Things stores a year-1 placeholder instead of NULL (see
+        # `null_if_unset_thingsdate`); filter on the same value we return.
         next_instance_start_date_filter = make_thingsdate_filter(
-            f"TASK.{DATE_NEXT_INSTANCE_START}", next_instance_start_date
+            null_if_unset_thingsdate(f"TASK.{DATE_NEXT_INSTANCE_START}"),
+            next_instance_start_date,
         )
 
         # Sometimes a task is _not_ set to trashed, but its context
